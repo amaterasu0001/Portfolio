@@ -15,8 +15,9 @@ const STROKE =
   'M-40 80 C300 20 500 140 840 70 C520 200 260 220 -40 300 C300 300 520 420 840 380 ' +
   'C520 520 260 560 -40 640 C300 640 520 760 840 720 C520 860 260 900 -40 980 C300 980 520 1080 860 1040'
 
-const DURATION = '2.8s'
-const SPLINE = { calcMode: 'spline', keyTimes: '0;1', keySplines: '0.45 0 0.35 1' } as const
+const DURATION = '3.2s'
+// Eases in as the brush is set down, then settles slowly — no mechanical constant speed.
+const SPLINE = { calcMode: 'spline', keyTimes: '0;1', keySplines: '0.42 0 0.22 1' } as const
 
 interface PortraitPaintProps {
   className?: string
@@ -58,6 +59,8 @@ export function PortraitPaint({ className, delay = 0 }: PortraitPaintProps) {
         <filter id={roughId} x="-20%" y="-20%" width="140%" height="140%">
           <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="7" />
           <feDisplacementMap in="SourceGraphic" scale="70" />
+          {/* …softened a touch, so the paint edge feathers instead of cutting */}
+          <feGaussianBlur stdDeviation="6" />
         </filter>
         <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="1000">
           {reduce ? (
@@ -81,7 +84,17 @@ export function PortraitPaint({ className, delay = 0 }: PortraitPaintProps) {
               </g>
               {/* Close any gaps the ragged edge left once the stroke is done */}
               <rect width="800" height="1000" fill="#fff" opacity="0">
-                <animate data-paint attributeName="opacity" values="0;0;1" keyTimes="0;0.85;1" dur={`${parseFloat(DURATION) + 0.5}s`} begin="indefinite" fill="freeze" />
+                <animate
+                  data-paint
+                  attributeName="opacity"
+                  values="0;0;1"
+                  keyTimes="0;0.7;1"
+                  calcMode="spline"
+                  keySplines="0 0 1 1;0.4 0 0.2 1"
+                  dur={`${parseFloat(DURATION) + 0.9}s`}
+                  begin="indefinite"
+                  fill="freeze"
+                />
               </rect>
             </>
           )}
@@ -93,14 +106,18 @@ export function PortraitPaint({ className, delay = 0 }: PortraitPaintProps) {
 
       {!reduce && (
         <g opacity="0">
-          <animate data-paint attributeName="opacity" values="0;1;1;0" keyTimes="0;0.04;0.94;1" dur={DURATION} begin="indefinite" fill="freeze" />
+          <animate data-paint attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.9;1" dur={DURATION} begin="indefinite" fill="freeze" />
           <animateMotion data-paint path={STROKE} dur={DURATION} begin="indefinite" fill="freeze" keyPoints="0;1" {...SPLINE} />
           {/* The brush, scaled up and offset so its bristle tip sits on the path */}
-          <g transform="translate(-14 -172) scale(8)" className="text-ember">
-            <path d="M22.4 1.6 13.6 10.4" stroke="#7a5233" strokeWidth="2.6" strokeLinecap="round" />
-            <path d="M22.4 1.6 18.6 5.4" stroke="#9a6c45" strokeWidth="2.6" strokeLinecap="round" />
-            <path d="M15.2 8.8 11.9 8.4 9.9 10.4l3.7 3.7 2-2z" fill="#b8b0a3" />
-            <path d="M10.1 10.6c-3.6.7-6 3.4-8.4 10.9 7-2.1 10-4.8 11.2-8.3z" fill="currentColor" />
+          {/* A slow rock around the bristle tip, like a wrist at work */}
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="-7;5;-7" dur="0.9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" />
+            <g transform="translate(-14 -172) scale(8)" className="text-ember" style={{ filter: 'drop-shadow(0 6px 6px rgb(60 30 20 / 0.25))' }}>
+              <path d="M22.4 1.6 13.6 10.4" stroke="#7a5233" strokeWidth="2.6" strokeLinecap="round" />
+              <path d="M22.4 1.6 18.6 5.4" stroke="#9a6c45" strokeWidth="2.6" strokeLinecap="round" />
+              <path d="M15.2 8.8 11.9 8.4 9.9 10.4l3.7 3.7 2-2z" fill="#b8b0a3" />
+              <path d="M10.1 10.6c-3.6.7-6 3.4-8.4 10.9 7-2.1 10-4.8 11.2-8.3z" fill="currentColor" />
+            </g>
           </g>
         </g>
       )}

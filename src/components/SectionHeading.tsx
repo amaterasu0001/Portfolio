@@ -28,7 +28,7 @@ export function SectionHeading({ eyebrow, title, description, align = 'left', to
           inverse ? 'text-paper' : 'text-fg',
         )}
       >
-        {typeof title === 'string' ? <PaintedText text={title} step={32} duration={220} /> : title}
+        {typeof title === 'string' ? <PaintedText text={title} step={34} /> : title}
       </h2>
       {description && (
         <Reveal delay={0.15}>

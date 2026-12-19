@@ -27,7 +27,7 @@ export function ProjectCard({ view, index, flip, onOpen }: ProjectCardProps) {
 
   return (
     // Nested radius: 20px card − 8px padding = 12px visual corner.
-    <article className="surface rounded-[1.25rem] p-2">
+    <article className="surface rounded-[1.25rem] p-2 transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-[0_1px_0_rgb(255_255_255/0.6)_inset,0_30px_60px_-34px_rgb(60_30_20/0.55)]">
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
         {/* Visual */}
         <div className={cn('min-w-0', flip && 'lg:order-2')}>
@@ -101,7 +101,7 @@ export function ProjectCard({ view, index, flip, onOpen }: ProjectCardProps) {
           <div className="mt-6 flex flex-wrap gap-2.5 lg:mt-auto lg:pt-6">
             <Button variant="primary" size="sm" onClick={() => onOpen(view.repo)} aria-haspopup="dialog">
               Case study
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" aria-hidden />
+              <ArrowRight className="size-4 transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-0.5" aria-hidden />
             </Button>
             <Button href={view.url} size="sm" aria-label={`${project.name} on GitHub`}>
               <GitHubIcon className="size-4" />

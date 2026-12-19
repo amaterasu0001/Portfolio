@@ -16,8 +16,7 @@ export function Contact() {
         <Reveal className="mx-auto max-w-4xl text-center">
           <SectionPrompt label="Contact" className="justify-center" />
           <h2 className="display mt-5 text-5xl text-fg sm:text-7xl md:text-8xl">
-            <PaintedText text="Have a role, a project or a hackathon team in mind" step={30} duration={220} />
-            <span className="text-ember">?</span>
+            <PaintedText text="Have a role, a project or a hackathon team in mind" accent="?" step={34} />
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted">
             Send me a message about it, or about anything else on this page, and I’ll get back to you.

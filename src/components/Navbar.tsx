@@ -65,17 +65,21 @@ export function Navbar() {
       </header>
 
       {/* Bottom dock */}
-      <nav
+      <motion.nav
         aria-label="Primary"
         className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-3 sm:bottom-6"
+        // Slides up once the hero has started painting
+        initial={{ y: 110, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ type: 'spring', stiffness: 90, damping: 17, delay: 1.2 }}
       >
         <div className="relative w-full max-w-[26rem] lg:w-auto lg:max-w-none">
           {/* Mobile sheet, opens upward */}
           <div
             id="mobile-menu"
             className={cn(
-              'absolute inset-x-0 bottom-full mb-2 origin-bottom rounded-3xl border border-line glass p-2 shadow-[0_20px_50px_-24px_rgb(60_30_20/0.5)] transition-[opacity,transform,visibility] duration-200 ease-out-expo lg:hidden',
-              open ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-2 opacity-0',
+              'absolute inset-x-0 bottom-full mb-2 origin-bottom rounded-3xl border border-line glass p-2 shadow-[0_20px_50px_-24px_rgb(60_30_20/0.5)] transition-[opacity,transform,visibility] duration-300 ease-out-expo lg:hidden',
+              open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible translate-y-3 scale-[0.97] opacity-0',
             )}
           >
             <ul className="grid gap-0.5">
@@ -115,7 +119,7 @@ export function Navbar() {
                       href={`#${link.id}`}
                       aria-current={isActive ? 'true' : undefined}
                       className={cn(
-                        'relative block rounded-full px-3.5 py-2 text-sm transition-colors duration-150',
+                        'relative block rounded-full px-3.5 py-2 text-sm transition-colors duration-300',
                         isActive ? 'text-paper' : 'text-muted hover:text-fg',
                       )}
                     >
@@ -123,7 +127,7 @@ export function Navbar() {
                         <motion.span
                           layoutId="dock-pill"
                           className="absolute inset-0 rounded-full bg-fg"
-                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                           aria-hidden
                         />
                       )}
@@ -150,10 +154,10 @@ export function Navbar() {
             <a
               href="#contact"
               onClick={close}
-              className="ml-1 inline-flex h-full shrink-0 items-center gap-1.5 rounded-full bg-ember px-4 text-sm font-medium text-paper transition-colors duration-150 hover:bg-crimson-deep"
+              className="group ml-1 inline-flex h-full shrink-0 items-center gap-1.5 rounded-full bg-ember px-4 text-sm font-medium text-paper transition-colors duration-300 hover:bg-crimson-deep"
             >
               Let’s talk
-              <ArrowUpRight className="size-4" aria-hidden />
+              <ArrowUpRight className="size-4 transition-transform duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
             </a>
 
             {/* Reading progress, painted along the bottom edge of the dock */}
@@ -164,7 +168,7 @@ export function Navbar() {
             />
           </div>
         </div>
-      </nav>
+      </motion.nav>
     </>
   )
 }

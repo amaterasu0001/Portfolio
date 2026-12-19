@@ -1,12 +1,12 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, Ref } from 'react'
 
 /**
  * A small paintbrush, tip at the bottom left. The bristles take the current text colour,
  * so a brush painting crimson letters carries crimson paint.
  */
-export function Brush({ className, style }: { className?: string; style?: CSSProperties }) {
+export function Brush({ className, style, ref }: { className?: string; style?: CSSProperties; ref?: Ref<SVGSVGElement> }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} style={style} aria-hidden focusable="false">
+    <svg ref={ref} viewBox="0 0 24 24" className={className} style={style} aria-hidden focusable="false">
       {/* handle */}
       <path d="M22.4 1.6 13.6 10.4" stroke="#7a5233" strokeWidth="2.6" strokeLinecap="round" />
       <path d="M22.4 1.6 18.6 5.4" stroke="#9a6c45" strokeWidth="2.6" strokeLinecap="round" />

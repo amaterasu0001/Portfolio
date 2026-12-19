@@ -8,6 +8,7 @@ import { Button } from './Button'
 import { LanguageDot } from './LanguageDot'
 import { Tag } from './Tag'
 import { ProjectVisual } from './visuals'
+import { pauseSmoothScroll, resumeSmoothScroll } from '@/lib/smoothScroll'
 
 interface ProjectModalProps {
   /** The project to show, or null when closed */
@@ -37,12 +38,14 @@ function Dialog({ view, onClose }: { view: RepoView; onClose: () => void }) {
     const { overflow, paddingRight } = document.body.style
     const scrollbar = window.innerWidth - document.documentElement.clientWidth
     document.body.style.overflow = 'hidden'
+    pauseSmoothScroll()
     if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`
     closeRef.current?.focus()
 
     return () => {
       document.body.style.overflow = overflow
       document.body.style.paddingRight = paddingRight
+      resumeSmoothScroll()
       previouslyFocused?.focus?.()
     }
   }, [])
@@ -110,7 +113,7 @@ function Dialog({ view, onClose }: { view: RepoView; onClose: () => void }) {
         </div>
 
         {/* Scrollable body */}
-        <div className="overflow-y-auto overscroll-contain px-5 pb-8 pt-6 sm:px-8 sm:pt-8">
+        <div data-lenis-prevent className="overflow-y-auto overscroll-contain px-5 pb-8 pt-6 sm:px-8 sm:pt-8">
           <p className="flex flex-wrap items-center gap-x-2 font-mono text-xs text-faint">
             <span>{project.category}</span>
             {project.context && (

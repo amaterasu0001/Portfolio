@@ -21,7 +21,7 @@ export function SocialLink({ link, variant = 'icon', className }: SocialLinkProp
         aria-label={`${link.label} — ${link.handle}`}
         title={link.label}
         className={cn(
-          'inline-flex size-10 items-center justify-center rounded-control border border-line text-muted transition-colors duration-150 hover:border-fg/25 hover:bg-fg/[0.06] hover:text-fg',
+          'inline-flex size-10 items-center justify-center rounded-control border border-line text-muted transition-[color,background-color,border-color,transform] duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-fg/25 hover:bg-fg/[0.06] hover:text-fg',
           className,
         )}
         {...linkProps}
@@ -35,7 +35,7 @@ export function SocialLink({ link, variant = 'icon', className }: SocialLinkProp
     <a
       href={link.href}
       className={cn(
-        'surface group flex items-center gap-4 p-4 transition-colors duration-150 hover:border-fg/20 hover:bg-ink-850',
+        'surface group flex items-center gap-4 p-4 transition-[background-color,border-color,transform] duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-fg/20 hover:bg-ink-850',
         className,
       )}
       {...linkProps}
@@ -48,7 +48,7 @@ export function SocialLink({ link, variant = 'icon', className }: SocialLinkProp
         <span className="block truncate font-mono text-xs text-faint">{link.handle}</span>
       </span>
       <ArrowUpRight
-        className="size-4 shrink-0 text-faint transition-colors duration-150 group-hover:text-fg"
+        className="size-4 shrink-0 text-faint transition-[color,transform] duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
         aria-hidden
       />
     </a>

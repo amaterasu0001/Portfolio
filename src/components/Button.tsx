@@ -18,7 +18,7 @@ const sizes: Record<Size, string> = {
 }
 
 const baseClass =
-  'group/btn inline-flex items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 ease-out-expo active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50'
+  'group/btn inline-flex items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-300 ease-out-expo active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50'
 
 interface Common {
   variant?: Variant
