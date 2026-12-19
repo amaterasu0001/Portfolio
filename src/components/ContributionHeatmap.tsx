@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import type { ContributionCalendar, ContributionDay } from '@/types'
 
-/** Ember intensity scale, level 0 → 4 (GitHub's own buckets). */
-const LEVELS = ['rgb(255 255 255 / 0.055)', '#5a2a1c', '#9c4024', '#e05a30', '#ff9068']
+/** Crimson intensity scale, level 0 → 4 (GitHub's own buckets). */
+const LEVELS = ['rgb(28 23 20 / 0.07)', '#ecc3be', '#d17b85', '#b0354b', '#7c1020']
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const CELL = 11
 const GAP = 3

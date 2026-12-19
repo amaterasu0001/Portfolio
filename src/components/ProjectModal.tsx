@@ -78,14 +78,14 @@ function Dialog({ view, onClose }: { view: RepoView; onClose: () => void }) {
       transition={{ duration: 0.2 }}
       onKeyDown={onKeyDown}
     >
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 bg-[rgb(40_20_15/0.45)] backdrop-blur-sm" onClick={onClose} aria-hidden />
 
       <motion.div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-[1.25rem] border border-line-strong bg-ink-900 shadow-[0_32px_80px_-24px_rgb(0_0_0/0.9)] sm:max-h-[88dvh] sm:rounded-[1.25rem]"
+        className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-[1.25rem] border border-line-strong bg-ink-900 shadow-[0_32px_80px_-24px_rgb(60_30_20/0.5)] sm:max-h-[88dvh] sm:rounded-[1.25rem]"
         initial={{ y: 32, opacity: 0, scale: 0.985 }}
         animate={{ y: 0, opacity: 1, scale: 1 }}
         exit={{ y: 20, opacity: 0, scale: 0.99 }}
@@ -103,7 +103,7 @@ function Dialog({ view, onClose }: { view: RepoView; onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-control border border-line text-muted transition-colors hover:border-white/25 hover:text-fg"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-control border border-line text-muted transition-colors hover:border-fg/25 hover:text-fg"
           >
             <X className="size-4" aria-hidden />
           </button>
@@ -206,7 +206,7 @@ function Dialog({ view, onClose }: { view: RepoView; onClose: () => void }) {
             <Block title="Technical details" className="mt-8">
               <div className="grid gap-3 sm:grid-cols-2">
                 {project.technicalDetails.map((detail) => (
-                  <div key={detail.title} className="rounded-xl border border-line bg-white/[0.02] p-4">
+                  <div key={detail.title} className="rounded-xl border border-line bg-fg/[0.02] p-4">
                     <h4 className="text-sm font-medium text-fg">{detail.title}</h4>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{detail.body}</p>
                   </div>
@@ -265,7 +265,7 @@ function Block({ title, children, className }: { title: string; children: ReactN
 
 function Note({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
-    <p className="flex gap-3 rounded-xl border border-line bg-white/[0.02] p-4 text-sm leading-relaxed text-muted">
+    <p className="flex gap-3 rounded-xl border border-line bg-fg/[0.02] p-4 text-sm leading-relaxed text-muted">
       <span className="mt-0.5 shrink-0 text-faint">{icon}</span>
       <span>
         <span className="font-medium text-fg">{label} · </span>

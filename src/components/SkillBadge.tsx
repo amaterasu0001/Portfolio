@@ -20,7 +20,7 @@ export function SkillBadge({ skill, selected, related, onSelect }: SkillBadgePro
         'inline-flex h-8 items-center gap-2 rounded-lg border px-3 text-sm transition-[border-color,background-color,color,opacity] duration-150',
         selected
           ? 'border-ember/70 bg-ember/10 text-fg'
-          : 'border-line bg-white/[0.03] text-muted hover:border-white/25 hover:text-fg',
+          : 'border-line bg-fg/[0.03] text-muted hover:border-fg/25 hover:text-fg',
         !selected && !related && 'opacity-45',
       )}
     >

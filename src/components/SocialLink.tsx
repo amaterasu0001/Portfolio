@@ -21,7 +21,7 @@ export function SocialLink({ link, variant = 'icon', className }: SocialLinkProp
         aria-label={`${link.label} — ${link.handle}`}
         title={link.label}
         className={cn(
-          'inline-flex size-10 items-center justify-center rounded-control border border-line text-muted transition-colors duration-150 hover:border-white/25 hover:bg-white/[0.06] hover:text-fg',
+          'inline-flex size-10 items-center justify-center rounded-control border border-line text-muted transition-colors duration-150 hover:border-fg/25 hover:bg-fg/[0.06] hover:text-fg',
           className,
         )}
         {...linkProps}
@@ -35,12 +35,12 @@ export function SocialLink({ link, variant = 'icon', className }: SocialLinkProp
     <a
       href={link.href}
       className={cn(
-        'surface group flex items-center gap-4 p-4 transition-colors duration-150 hover:border-white/20 hover:bg-ink-850',
+        'surface group flex items-center gap-4 p-4 transition-colors duration-150 hover:border-fg/20 hover:bg-ink-850',
         className,
       )}
       {...linkProps}
     >
-      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-line bg-white/[0.04] text-fg">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-line bg-fg/[0.04] text-fg">
         <SocialIcon icon={link.icon} className="size-4" />
       </span>
       <span className="min-w-0 flex-1 text-left">

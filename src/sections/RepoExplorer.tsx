@@ -166,7 +166,7 @@ export function RepoExplorer({ onOpenProject }: { onOpenProject: (repo: string) 
             <button
               type="button"
               onClick={reset}
-              className="mt-6 inline-flex h-9 items-center rounded-control border border-line-strong px-4 text-sm text-fg transition-colors hover:bg-white/[0.06]"
+              className="mt-6 inline-flex h-9 items-center rounded-control border border-line-strong px-4 text-sm text-fg transition-colors hover:bg-fg/[0.06]"
             >
               Clear filters
             </button>
@@ -201,7 +201,7 @@ function FilterRow({ label, options, value, onChange }: FilterRowProps) {
                 'inline-flex h-8 items-center rounded-lg border px-3 text-[0.8125rem] transition-colors duration-150',
                 active
                   ? 'border-fg bg-fg font-medium text-ink-950'
-                  : 'border-line text-muted hover:border-white/25 hover:text-fg',
+                  : 'border-line text-muted hover:border-fg/25 hover:text-fg',
               )}
             >
               {option}

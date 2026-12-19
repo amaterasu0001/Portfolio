@@ -67,7 +67,7 @@ export function GitHubSection() {
               {calendar ? (
                 <ContributionHeatmap calendar={calendar} />
               ) : calendarLoading ? (
-                <div className="h-[8.5rem] animate-pulse-soft rounded-xl bg-white/[0.04]" role="status" aria-label="Loading contribution calendar" />
+                <div className="h-[8.5rem] animate-pulse-soft rounded-xl bg-fg/[0.04]" role="status" aria-label="Loading contribution calendar" />
               ) : (
                 <p className="rounded-xl border border-dashed border-line-strong px-4 py-10 text-center text-sm text-muted">
                   The contribution calendar couldn’t be loaded right now.{' '}

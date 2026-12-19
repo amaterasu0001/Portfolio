@@ -34,7 +34,7 @@ export function Journey({ onOpenProject }: { onOpenProject: (repo: string) => vo
                 <Reveal as="li" key={item.title} delay={Math.min(index * 0.04, 0.2)} className="relative pb-12 pl-14 last:pb-0">
                   <span
                     className={`absolute left-0 top-0 inline-flex size-9 items-center justify-center rounded-full border bg-ink-950 ${
-                      index === 0 ? 'border-white/30 text-fg' : 'border-line-strong text-muted'
+                      index === 0 ? 'border-fg/30 text-fg' : 'border-line-strong text-muted'
                     }`}
                   >
                     <Icon className="size-4" aria-hidden />

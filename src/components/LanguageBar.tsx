@@ -36,7 +36,7 @@ export function LanguageBar({ languages }: { languages: LanguageShare[] }) {
           <li key={l.language} className="flex items-center justify-between gap-3">
             <span className="flex min-w-0 items-center gap-2 text-fg">
               <span
-                className="size-2.5 shrink-0 rounded-full ring-1 ring-inset ring-white/15"
+                className="size-2.5 shrink-0 rounded-full ring-1 ring-inset ring-fg/15"
                 style={{ backgroundColor: languageColor(l.language) }}
                 aria-hidden
               />

@@ -6,10 +6,10 @@ type Size = 'md' | 'sm'
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-fg text-ink-950 hover:bg-white',
+    'bg-ember text-paper hover:bg-crimson-deep',
   secondary:
-    'border border-line-strong bg-white/[0.03] text-fg hover:border-white/30 hover:bg-white/[0.07]',
-  ghost: 'text-muted hover:text-fg hover:bg-white/[0.05]',
+    'border border-line-strong bg-fg/[0.03] text-fg hover:border-fg/30 hover:bg-fg/[0.07]',
+  ghost: 'text-muted hover:text-fg hover:bg-fg/[0.05]',
 }
 
 const sizes: Record<Size, string> = {

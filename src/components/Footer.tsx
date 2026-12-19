@@ -4,7 +4,7 @@ import { SocialLink } from './SocialLink'
 
 export function Footer() {
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t border-line pb-24 sm:pb-28">
       <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_auto]">
         <div>
           <a href="#home" className="inline-flex items-center gap-3" aria-label="Back to top">

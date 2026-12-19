@@ -17,7 +17,7 @@ export function RepoCard({ view, onOpen }: RepoCardProps) {
     'text-left text-[1.0625rem] font-medium text-fg transition-colors duration-150 after:absolute after:inset-0 after:rounded-[inherit] hover:text-ember-300'
 
   return (
-    <article className="surface relative flex h-full flex-col p-5 transition-colors duration-150 hover:border-white/15">
+    <article className="surface relative flex h-full flex-col p-5 transition-colors duration-150 hover:border-fg/15">
       <div className="flex items-start justify-between gap-3">
         <p className="eyebrow text-faint">
           {view.category}
@@ -80,7 +80,7 @@ export function RepoCard({ view, onOpen }: RepoCardProps) {
           target="_blank"
           rel="noreferrer noopener"
           aria-label={`${view.name} on GitHub`}
-          className="relative z-10 inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-white/25 hover:text-fg"
+          className="relative z-10 inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-fg/25 hover:text-fg"
         >
           <GitHubIcon className="size-4" />
           <ArrowUpRight className="sr-only" aria-hidden />

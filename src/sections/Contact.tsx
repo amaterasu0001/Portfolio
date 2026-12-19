@@ -2,6 +2,7 @@ import { Mail } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from '@/components/BrandIcons'
 import { Button } from '@/components/Button'
 import { Reveal } from '@/components/Reveal'
+import { PaintedText } from '@/components/PaintedText'
 import { SectionPrompt } from '@/components/SectionHeading'
 import { SocialLink } from '@/components/SocialLink'
 import { profile, socials } from '@/data/profile'
@@ -12,10 +13,11 @@ export function Contact() {
   return (
     <section id="contact" className="border-t border-line py-24 sm:py-32">
       <div className="container-page">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <SectionPrompt label="Contact" />
-          <h2 className="mt-4 text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl md:leading-[1.1]">
-            Have a role, a project or a hackathon team in mind?
+        <Reveal className="mx-auto max-w-4xl text-center">
+          <SectionPrompt label="Contact" className="justify-center" />
+          <h2 className="display mt-5 text-5xl text-fg sm:text-7xl md:text-8xl">
+            <PaintedText text="Have a role, a project or a hackathon team in mind" step={30} duration={220} />
+            <span className="text-ember">?</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted">
             Send me a message about it, or about anything else on this page, and I’ll get back to you.

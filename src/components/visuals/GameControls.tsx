@@ -6,7 +6,7 @@ function Key({ label, action, wide }: { label: string; action: string; wide?: bo
     <div className="flex flex-col items-center gap-1.5">
       <kbd
         className={cn(
-          'inline-flex h-10 items-center justify-center rounded-lg border border-line-strong bg-ink-800 font-mono text-sm text-fg shadow-[inset_0_-2px_0_rgb(0_0_0/0.5)]',
+          'inline-flex h-10 items-center justify-center rounded-lg border border-line-strong bg-ink-800 font-mono text-sm text-fg shadow-[inset_0_-2px_0_rgb(60_30_20/0.18)]',
           wide ? 'w-24' : 'w-10',
         )}
       >
@@ -28,7 +28,7 @@ export function GameControls() {
             <p className="font-mono text-[0.6875rem] text-faint">Life</p>
             <div className="mt-1.5 flex gap-1" role="img" aria-label="Life bar, five of six segments">
               {Array.from({ length: 6 }, (_, i) => (
-                <span key={i} className={cn('h-2 w-5 rounded-sm', i < 5 ? 'bg-ember' : 'bg-white/10')} />
+                <span key={i} className={cn('h-2 w-5 rounded-sm', i < 5 ? 'bg-ember' : 'bg-fg/10')} />
               ))}
             </div>
           </div>

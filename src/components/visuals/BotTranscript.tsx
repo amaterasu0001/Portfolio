@@ -19,7 +19,7 @@ export function BotTranscript() {
     <VisualFrame caption="command flow · strings taken from MemoryMateBot.py">
       <div className="w-full max-w-[22rem] overflow-hidden rounded-2xl border border-line bg-ink-850">
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-          <span className="inline-flex size-8 items-center justify-center rounded-full border border-line bg-white/[0.04] text-muted" aria-hidden>
+          <span className="inline-flex size-8 items-center justify-center rounded-full border border-line bg-fg/[0.04] text-muted" aria-hidden>
             <Bot className="size-4" />
           </span>
           <div>
@@ -35,7 +35,7 @@ export function BotTranscript() {
                   'max-w-[85%] whitespace-pre-line rounded-2xl px-3 py-2 text-[0.78rem] leading-snug',
                   message.from === 'user'
                     ? 'rounded-br-md bg-fg font-mono text-[0.75rem] text-ink-950'
-                    : 'rounded-bl-md border border-line bg-white/[0.04] text-fg',
+                    : 'rounded-bl-md border border-line bg-fg/[0.04] text-fg',
                 )}
               >
                 <span className="sr-only">{message.from === 'user' ? 'You: ' : 'Bot: '}</span>

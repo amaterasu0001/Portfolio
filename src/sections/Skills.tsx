@@ -60,7 +60,7 @@ export function Skills({ onOpenProject }: { onOpenProject: (repo: string) => voi
                       type="button"
                       onClick={() => onOpenProject(repo)}
                       aria-haspopup="dialog"
-                      className="inline-flex h-8 items-center rounded-lg border border-line-strong px-3 text-sm text-fg transition-colors duration-150 hover:border-white/30 hover:bg-white/[0.06]"
+                      className="inline-flex h-8 items-center rounded-lg border border-line-strong px-3 text-sm text-fg transition-colors duration-150 hover:border-fg/30 hover:bg-fg/[0.06]"
                     >
                       {project?.name ?? repo}
                     </button>
@@ -78,7 +78,7 @@ export function Skills({ onOpenProject }: { onOpenProject: (repo: string) => voi
             return (
               <Reveal key={group} delay={0.04 * index} className="surface p-5 sm:p-6">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-line bg-white/[0.04] text-muted">
+                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-line bg-fg/[0.04] text-muted">
                     <Icon className="size-4" aria-hidden />
                   </span>
                   <div>

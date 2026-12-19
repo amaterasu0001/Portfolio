@@ -20,17 +20,17 @@ function Node({ x, y, w, title, sub, accent }: NodeProps) {
         width={w}
         height={H}
         rx={10}
-        fill="#10131a"
-        stroke={accent ? 'rgb(255 106 61 / 0.7)' : 'rgb(255 255 255 / 0.16)'}
+        fill="#fbf8f2"
+        stroke={accent ? 'rgb(168 25 46 / 0.75)' : 'rgb(28 23 20 / 0.2)'}
       />
-      <text x={x + w / 2} y={y + 20} textAnchor="middle" fill="#efeee9" fontSize="13" fontWeight="600">
+      <text x={x + w / 2} y={y + 20} textAnchor="middle" fill="#1c1714" fontSize="13" fontWeight="600">
         {title}
       </text>
       <text
         x={x + w / 2}
         y={y + 35}
         textAnchor="middle"
-        fill="#a6a8b3"
+        fill="#5b524a"
         fontSize="10"
         fontFamily="'Geist Mono Variable', monospace"
       >
@@ -46,7 +46,7 @@ function Edge({ d }: { d: string }) {
     <path
       d={d}
       fill="none"
-      stroke="rgb(255 155 123 / 0.75)"
+      stroke="rgb(168 25 46 / 0.7)"
       strokeWidth="1.4"
       strokeDasharray="4 8"
       strokeLinecap="round"
@@ -68,7 +68,7 @@ export function AviaDiagram() {
       >
         <defs>
           <marker id="avia-arrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M0.5 0.8 6.8 4 0.5 7.2" fill="none" stroke="rgb(255 155 123 / 0.9)" strokeWidth="1.3" />
+            <path d="M0.5 0.8 6.8 4 0.5 7.2" fill="none" stroke="rgb(168 25 46 / 0.85)" strokeWidth="1.3" />
           </marker>
         </defs>
 
