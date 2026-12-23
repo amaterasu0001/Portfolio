@@ -1,10 +1,20 @@
 import type { JourneyItem } from '@/types'
 
 /**
- * Every date below comes from commit history in the public repositories.
+ * Project and course dates come from commit history in the public repositories;
+ * the Boraq role is dated by the company's own team announcement.
  * Newest first. Add hackathon results, certifications or jobs here as they happen.
  */
 export const journey: JourneyItem[] = [
+  {
+    date: 'Nov 2026 – Present',
+    title: 'Software Engineer, R&D — Boraq',
+    body: 'Backend-focused engineer on the R&D team at Boraq, a software, AI and design studio working from Dhaka and Dubai. I build the scalable services, APIs and integrations that Boraq’s product ecosystem runs on.',
+    kind: 'work',
+    href: 'https://boraq.io',
+    current: true,
+    tags: ['Backend', 'APIs', 'Integrations'],
+  },
   {
     date: 'Nov 2026',
     title: 'A.V.I.A. for NASA Space Apps 2026',

@@ -80,7 +80,17 @@ export function Hero() {
               className="flex items-center justify-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-muted lg:justify-start"
             >
               <span className="hidden h-px w-8 bg-ember lg:block" aria-hidden />
-              {profile.title}
+              <span>
+                {profile.work.role}, {profile.work.team} at{' '}
+                <a
+                  href={profile.work.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="text-ember underline decoration-ember/30 underline-offset-4 transition-colors duration-300 hover:decoration-ember"
+                >
+                  {profile.work.company}
+                </a>
+              </span>
             </motion.p>
 
             <h1 className="display mt-4 text-[clamp(3.5rem,9vw,6.75rem)] text-fg">

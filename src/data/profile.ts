@@ -13,6 +13,20 @@ export const profile = {
   roles: ['Developer', 'CSE Student', 'Builder'],
   /** Hero title. "Full-stack" is backed by LearnSphere (MERN) and A.V.I.A. (React + Fastify + Postgres). */
   title: 'Full-stack developer & CSE student',
+
+  /**
+   * Current role. Taken from Boraq's own team announcement (facebook.com/boraqio,
+   * 29 Nov 2026): R&D team, "backend-focused software engineer".
+   */
+  work: {
+    role: 'Software Engineer',
+    team: 'R&D',
+    company: 'Boraq',
+    url: 'https://boraq.io',
+    since: 'Nov 2026',
+    summary:
+      'Backend-focused software engineer on the R&D team, building the scalable services, APIs and integrations behind Boraq’s products.',
+  },
   location: 'Dhaka, Bangladesh',
   githubUrl: 'https://github.com/amaterasu0001',
 

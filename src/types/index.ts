@@ -152,9 +152,13 @@ export interface JourneyItem {
   date: string
   title: string
   body: string
-  kind: 'project' | 'education' | 'milestone' | 'hackathon'
+  kind: 'work' | 'project' | 'education' | 'milestone' | 'hackathon'
   repo?: string
   tags?: string[]
+  /** For a role: the organisation's site, linked from the entry. */
+  href?: string
+  /** A role held now; shown with a "Now" marker instead of "latest". */
+  current?: boolean
 }
 
 export interface SocialLink {
