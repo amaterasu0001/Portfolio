@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Flag, GraduationCap, Hammer, Rocket, type LucideIcon } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Flag, FlaskConical, GraduationCap, Hammer, Rocket, type LucideIcon } from 'lucide-react'
 import { Reveal } from '@/components/Reveal'
 import { SectionHeading } from '@/components/SectionHeading'
 import { Tag } from '@/components/Tag'
@@ -8,6 +8,7 @@ import type { JourneyItem } from '@/types'
 
 const kindIcons: Record<JourneyItem['kind'], LucideIcon> = {
   work: BriefcaseBusiness,
+  research: FlaskConical,
   project: Hammer,
   education: GraduationCap,
   milestone: Flag,
@@ -105,7 +106,7 @@ export function Journey({ onOpenProject }: { onOpenProject: (repo: string) => vo
               </ul>
             </div>
             <p className="mt-3 font-mono text-xs leading-relaxed text-faint">
-              Inferred from the most recent commits and the profile README (“Learning JavaScript and React”).
+              Inferred from the most recent commits and the projects pinned on my GitHub profile.
             </p>
           </Reveal>
         </div>

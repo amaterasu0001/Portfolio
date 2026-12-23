@@ -2,10 +2,14 @@ import type { VisualKey } from '@/types'
 import { AviaDiagram } from './AviaDiagram'
 import { BotTranscript } from './BotTranscript'
 import { GameControls } from './GameControls'
+import { JutsuPipeline } from './JutsuPipeline'
 import { LearnSphereFlow } from './LearnSphereFlow'
+import { SilentFailureChart } from './SilentFailureChart'
 
 const visuals: Record<VisualKey, () => React.JSX.Element> = {
   avia: AviaDiagram,
+  jutsu: JutsuPipeline,
+  silent: SilentFailureChart,
   learnsphere: LearnSphereFlow,
   memorymate: BotTranscript,
   darksiders: GameControls,

@@ -50,6 +50,12 @@ export function About() {
               row-level security and a PyTorch inference service behind it.
             </p>
             <p>
+              Lately that has meant reading hands and reading agents:{' '}
+              <span className="text-fg">real-time hand-sign recognition with MediaPipe</span>, and{' '}
+              <span className="text-fg">a research dataset of AI-written patches</span> that pass the tests and are
+              still wrong.
+            </p>
+            <p>
               Today I put that to work as a backend-focused software engineer on the R&amp;D team at{' '}
               <a
                 href={profile.work.url}

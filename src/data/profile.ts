@@ -57,8 +57,8 @@ export const profile = {
    */
   resumeUrl: null as string | null,
 
-  /** Canonical site URL once deployed (used for absolute Open Graph URLs). TODO after deploying. */
-  siteUrl: null as string | null,
+  /** Canonical site URL (the Vercel deployment linked from the GitHub profile). */
+  siteUrl: 'https://mahirfaisal.vercel.app' as string | null,
 } as const
 
 /** GitHub, Facebook and Instagram are listed on the public GitHub profile; the LinkedIn URL was supplied by Mahir. */

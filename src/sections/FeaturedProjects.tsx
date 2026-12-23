@@ -18,7 +18,7 @@ export function FeaturedProjects({ onOpenProject }: { onOpenProject: (repo: stri
         <SectionHeading
           tone="inverse"
           eyebrow="Featured work"
-          title="Four projects, four different problems"
+          title="Five projects, five different problems"
           description="Ranked by technical depth and completeness, not by date. Each one opens into a short case study: what it is, why it exists and how it works."
         />
 

@@ -80,10 +80,11 @@ export type ProjectCategory =
   | 'Mobile'
   | 'Game'
   | 'Bot'
+  | 'Research'
   | 'Coursework'
   | 'Profile'
 
-export type VisualKey = 'avia' | 'learnsphere' | 'memorymate' | 'darksiders'
+export type VisualKey = 'avia' | 'jutsu' | 'silent' | 'learnsphere' | 'memorymate' | 'darksiders'
 
 export interface ProjectFact {
   label: string
@@ -152,7 +153,7 @@ export interface JourneyItem {
   date: string
   title: string
   body: string
-  kind: 'work' | 'project' | 'education' | 'milestone' | 'hackathon'
+  kind: 'work' | 'research' | 'project' | 'education' | 'milestone' | 'hackathon'
   repo?: string
   tags?: string[]
   /** For a role: the organisation's site, linked from the entry. */
